@@ -1,0 +1,4 @@
+[submodule "RoveComm_Python"]
+	path = RoveComm_Python
+	url = https://github.com/MissouriMRDT/RoveComm_Python.git
+	branch = sync/rovecomm-20261207-020346

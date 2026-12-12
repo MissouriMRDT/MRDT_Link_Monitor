@@ -34,12 +34,22 @@ History charts and the event list are below the map:
 ## Setup (once, with internet)
 
 ```bash
+# --recurse-submodules is required: it also downloads RoveComm_Python and its manifest.
+# GitHub's "Download ZIP" leaves them out, so don't use it.
+git clone --recurse-submodules https://github.com/MissouriMRDT/MRDT_Link_Monitor.git
+cd MRDT_Link_Monitor
+
+# Already cloned and RoveComm_Python/ is empty? Run this:
+#   git submodule update --init --recursive
+
 # Python 3.9+
 pip install -r requirements.txt
 
-# RoveComm is included in RoveComm_Python/ (branch sync/rovecomm-20261207-020346).
-# To update it later:
-#   cd RoveComm_Python && git pull && git submodule update --init --recursive
+# RoveComm_Python/ is a submodule on branch sync/rovecomm-20261207-020346. To move to a newer branch:
+#   git submodule set-branch --branch <new branch> RoveComm_Python
+#   git submodule update --init --remote RoveComm_Python
+#   git submodule update --init --recursive
+#   then commit .gitmodules and RoveComm_Python
 
 # Download the map for the test area (old Miner golf course next to Phelps Health, Rolla).
 # Already downloaded into tiles/ (about 8,600 files, 60 MB). Run it again only to fill gaps or
