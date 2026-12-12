@@ -121,6 +121,30 @@ When the link drops, the rover radio and GPS can't be reached (both are read thr
 station rows keep logging with the last known position; `gps_age_s` says how old it is. On a very slow
 link (150 ms+ round trip) rover rows arrive about every 2 s instead of every second.
 
+## Play back a session
+
+```bash
+python replay.py                           # newest session in logs/
+python replay.py logs/20261212_100149      # a session folder, or a .zip of one
+python replay.py <session> --summary       # print the report only
+```
+
+Open **http://localhost:6970**. Press play (or Space) to drive the rover along its track at 1x to 120x, or drag
+the slider, click a chart, the map track, an outage or an event to jump there. Left / Right move 5 s.
+It needs only Python: no radios, no `pip install`, no internet.
+
+The report below the timeline covers:
+
+- **Link quality**: each second is *good* (no pings lost, telemetry arriving), *degraded*, or *lost* (every ping lost).
+  Scoring starts when the rover radio first answers, so setup time doesn't count.
+- **2.4 vs 5.8 GHz use**: share of data, time linked, time carrying traffic, and airtime. Airtime is traffic / PHY rate.
+  The radios don't report retries or channel busy time, so treat it as a minimum.
+- **Unused band**: time the link was bad while the other band sat idle at -70 dBm or better.
+- **Ping loss by signal**: how weak each band can get before it stops being dependable.
+
+If the base station location wasn't set during the session, pass `--base lat,lon`; otherwise distances are measured from
+where the GPS log starts. Use `--bind 0.0.0.0` to let other computers open the page.
+
 ## Useful options
 
 | option | default | |

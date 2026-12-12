@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MRDT Link Replay</title>
+<link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/replay.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">MRDT <span>Link Replay</span></div>
+  <div class="pills">
+    <div class="pill"><span class="lbl">Session</span><b id="p-name">loading</b></div>
+    <div class="pill"><span class="lbl">Date</span><b id="p-date">–</b></div>
+    <div class="pill"><span class="lbl">Scored</span><b id="p-scored">–</b></div>
+  </div>
+  <div class="top-actions"><button id="theme-btn" class="ghost" title="Switch light / dark">Light</button></div>
+</header>
+
+<main class="replay">
+  <section class="tiles" id="tiles" aria-label="Session totals"></section>
+
+  <section class="stage">
+    <div class="map-wrap">
+      <div id="map"></div>
+      <div class="map-toolbar">
+        <label><input type="checkbox" id="follow"> Follow rover</label>
+        <label>Track color <select id="track-metric"></select></label>
+      </div>
+      <div class="legend" id="legend"></div>
+      <div class="map-msg hidden" id="map-msg"></div>
+    </div>
+    <div class="panel now" id="now" aria-label="Values at the playback position"></div>
+  </section>
+
+  <section class="panel">
+    <div class="charts-head">
+      <h2>Timeline</h2>
+      <div class="seg" id="window">
+        <button data-w="0" class="on">Full</button><button data-w="900">15 min</button><button data-w="180">3 min</button>
+      </div>
+      <div class="chart-legend" id="chart-legend"></div>
+      <span class="hint">Click a chart to jump there</span>
+    </div>
+    <div id="charts"></div>
+  </section>
+
+  <section class="cols">
+    <div class="panel"><h2>Findings</h2><ul id="findings" class="findings"></ul></div>
+    <div class="panel"><h2>Band use</h2><div class="scroll"><table class="data" id="usage"></table></div>
+      <p class="hint">Airtime is traffic divided by PHY rate, the least time the band must have spent sending. Retries and overhead aren't reported by the radios, so real airtime is higher.</p></div>
+  </section>
+
+  <section class="cols">
+    <div class="panel"><h2>Ping loss by signal strength</h2><p class="hint">Only while that band was carrying the traffic, including the disruption when traffic moves between bands. Signal measured at the base.</p><div id="by-rssi"></div></div>
+    <div class="panel"><h2>Outages</h2><p class="hint" id="outage-note"></p><div class="scroll tall"><table class="data" id="outages"></table></div></div>
+  </section>
+
+  <section class="panel events"><h2>Event log</h2><ol id="events"></ol></section>
+</main>
+
+<footer class="transport">
+  <button id="play" aria-label="Play">▶</button>
+  <select id="speed" aria-label="Playback speed">
+    <option value="1">1×</option><option value="5">5×</option><option value="10">10×</option>
+    <option value="30" selected>30×</option><option value="60">60×</option><option value="120">120×</option>
+  </select>
+  <b id="clock" class="clock">–</b>
+  <div class="scrub">
+    <div class="strip-row"><span>Link</span><canvas id="strip-state" height="12"></canvas></div>
+    <div class="strip-row"><span>Band in use</span><canvas id="strip-band" height="12"></canvas></div>
+    <input type="range" id="seek" min="0" max="0" value="0" step="1" aria-label="Playback position">
+  </div>
+  <div class="strip-legend" id="strip-legend"></div>
+</footer>
+
+<script src="/static/vendor/leaflet/leaflet.js"></script>
+<script src="/static/vendor/chart.umd.min.js"></script>
+<script src="/static/replay.js"></script>
+</body>
+</html>
