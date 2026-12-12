@@ -47,6 +47,7 @@ USABLE_RSSI_DBM = -70
 GOOD_TELEMETRY = 0.7   # share of the Nav board's normal packet rate
 MIN_OUTAGE_S = 3       # shorter losses count in the totals but aren't listed
 NAV_OFF_S = 30         # GPS silent this long while pings get through means the Nav board stopped, not the link
+ROVER_SIDE_S = 10      # no telemetry this long with every radio ping answered: the fault is behind the rover radio
 OUTAGE_BRIDGE_S = 3    # losses closer together than this are one outage
 RSSI_BIN_DB = 5
 
@@ -366,10 +367,16 @@ def analyze(s: dict) -> dict:
     for u in usage.values():
         u["share_pct"] = 100 * (u["mb_to_base"] + u["mb_to_rover"]) / all_mb if all_mb else None
 
+    # The rover radio answered every ping but nothing behind it got through: wiring or power on the
+    # rover, which no change of band would fix
+    rover_side = [(a, b) for a, b in runs([i for i in idx if s["telemetry"][i] == 0 and s["loss"][i] == 0], step, step)
+                  if (b - a + 1) * step >= ROVER_SIDE_S]
+    not_radio = {i for a, b in rover_side for i in range(a - 1, b + 2)}
+
     # Seconds with a bad link while another linked band with a strong signal sat unused
     missed = Counter()
     for i in idx:
-        if s["state"][i] == GOOD or not carrier[i]:
+        if s["state"][i] == GOOD or not carrier[i] or i in not_radio:
             continue
         for b in names:
             rssi = bands[b]["rssi"][i]
@@ -423,7 +430,7 @@ def analyze(s: dict) -> dict:
         "telemetry_pct": pct(mean(s["telemetry"][i] for i in idx)),
         "usage": usage, "by_rssi": by_rssi, "switches": switches,
         "missed_s": {b: c * step for b, c in missed.items()}, "knee_dbm": knee, "alone": alone, "bad_s": bad * step,
-        "outages": find_outages(s, idx), "base_unreachable": base_gone,
+        "outages": find_outages(s, idx), "base_unreachable": base_gone, "rover_side": rover_side,
         "max_dist_m": max((d for d in s["gps"]["dist"] if d is not None), default=None),
     }
     report["findings"] = findings(s, report)
@@ -517,6 +524,10 @@ def findings(s: dict, r: dict) -> list[dict]:
             weak = [x for x in bins if x["to"] <= knee]
             loss = sum(x["loss_pct"] * x["seconds"] for x in weak) / sum(x["seconds"] for x in weak)
             add("warn", f"{b} stopped being dependable below {knee} dBm: ping loss averaged {loss:.0f}% there.")
+    if r["rover_side"]:
+        times = ", ".join(f"{clock(s, a)} ({dur((b - a + 1) * s['step'])})" for a, b in r["rover_side"])
+        add("warn", f"Rover telemetry stopped while the radios still answered every ping, at {times}. "
+                    "That points to the rover's own Ethernet or power, not the RF link.", r["rover_side"][0][0])
     for a, b in r["base_unreachable"]:
         add("warn", f"The logging PC couldn't reach the base radio for about {dur((b - a + 1) * s['step'])}. That path is wired, "
                     "so check the cable, PoE or a radio reboot rather than the RF link.", a)
