@@ -1,0 +1,4 @@
+[
+  {"name": "Rover@127.0.0.1:18703", "host": "127.0.0.1", "port": 18703, "side": "rover", "link": "2.4GHz", "peer": "127.0.0.1"},
+  {"name": "Basestation@127.0.0.1:18704", "host": "127.0.0.1", "port": 18704, "side": "base", "link": "2.4GHz", "peer": "127.0.0.1"}
+]

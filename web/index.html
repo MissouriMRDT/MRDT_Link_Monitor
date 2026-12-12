@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MRDT Link Monitor</title>
+<link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">MRDT <span>Link Monitor</span></div>
+  <div class="pills">
+    <div class="pill" id="pill-conn"><span class="dot"></span><span class="lbl">Dashboard</span><b id="conn-text">connecting</b></div>
+    <div class="pill" id="pill-log"><span class="dot"></span><span class="lbl">Logging</span><b id="log-text">-</b></div>
+    <div class="pill" id="pill-rc"><span class="dot"></span><span class="lbl">RoveComm</span><b id="rc-text">-</b></div>
+    <div class="pill" id="pill-gps"><span class="dot"></span><span class="lbl">GPS</span><b id="gps-text">no data</b></div>
+    <div class="pill"><span class="lbl">To base</span><b id="dist-text">-</b></div>
+    <div class="pill"><span class="lbl">Bearing</span><b id="bearing-text">-</b></div>
+    <div class="pill"><span class="lbl">Session</span><b id="session-text">-</b></div>
+  </div>
+  <div class="top-actions">
+    <span class="logdir" id="logdir" title="Log folder"></span>
+    <button id="theme-btn" class="ghost" title="Switch light / dark (light reads better in sun)">Light</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="map-wrap">
+    <div id="map"></div>
+    <div class="map-toolbar">
+      <label><input type="checkbox" id="follow" checked> Follow rover</label>
+      <label>Track color
+        <select id="track-metric">
+          <option value="r">RSSI</option>
+          <option value="tp">Throughput</option>
+        </select>
+        <select id="track-radio"></select>
+      </label>
+      <button id="set-base">Set base station</button>
+      <button id="clear-track" class="ghost">Clear track</button>
+      <form id="mark-form" class="mark"><input id="mark-text" placeholder="Mark note (logged with position)"><button>Mark</button></form>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div class="map-msg hidden" id="map-msg"></div>
+  </section>
+
+  <section class="links" id="links"></section>
+
+  <section class="charts">
+    <div class="charts-head">
+      <h2>History</h2>
+      <div class="seg" id="window-seg">
+        <button data-w="120">2 min</button><button data-w="300" class="on">5 min</button><button data-w="900">15 min</button><button data-w="1800">30 min</button>
+      </div>
+      <div class="chart-legend" id="chart-legend"></div>
+    </div>
+    <div class="chart-grid">
+      <div class="chart-card"><h3>RSSI <small>dBm</small></h3><canvas id="c-rssi"></canvas></div>
+      <div class="chart-card"><h3>Throughput over the air <small>Mbps, rx+tx</small></h3><canvas id="c-tp"></canvas></div>
+      <div class="chart-card"><h3>Radio-to-radio ping <small>ms</small></h3><canvas id="c-air"></canvas></div>
+      <div class="chart-card"><h3>PHY TX rate <small>Mbps</small></h3><canvas id="c-phy"></canvas></div>
+    </div>
+  </section>
+
+  <section class="events">
+    <h2>Events</h2>
+    <ol id="events"></ol>
+  </section>
+</main>
+
+<script src="/static/vendor/leaflet/leaflet.js"></script>
+<script src="/static/vendor/chart.umd.min.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+{
+  "esri_imagery": {
+    "name": "Satellite (Esri)",
+    "overlay": false,
+    "attribution": "Imagery &copy; Esri, Maxar, Earthstar Geographics, and the GIS User Community",
+    "minzoom": 10,
+    "maxzoom": 19,
+    "bounds": [
+      [
+        37.94120826590011,
+        -91.79818473360795
+      ],
+      [
+        37.96276773409989,
+        -91.77084326639205
+      ]
+    ],
+    "center": [
+      37.951988,
+      -91.784514
+    ],
+    "cached_at": "2026-12-12 00:02:13"
+  },
+  "esri_transport": {
+    "name": "Roads overlay",
+    "overlay": true,
+    "attribution": "Roads &copy; Esri",
+    "minzoom": 10,
+    "maxzoom": 19,
+    "bounds": [
+      [
+        37.94120826590011,
+        -91.79818473360795
+      ],
+      [
+        37.96276773409989,
+        -91.77084326639205
+      ]
+    ],
+    "center": [
+      37.951988,
+      -91.784514
+    ],
+    "cached_at": "2026-12-12 00:03:44"
+  },
+  "esri_labels": {
+    "name": "Labels overlay",
+    "overlay": true,
+    "attribution": "Labels &copy; Esri",
+    "minzoom": 10,
+    "maxzoom": 19,
+    "bounds": [
+      [
+        37.94120826590011,
+        -91.79818473360795
+      ],
+      [
+        37.96276773409989,
+        -91.77084326639205
+      ]
+    ],
+    "center": [
+      37.951988,
+      -91.784514
+    ],
+    "cached_at": "2026-12-12 00:05:15"
+  },
+  "usgs_topo": {
+    "name": "USGS Topo",
+    "overlay": false,
+    "attribution": "USGS The National Map (public domain)",
+    "minzoom": 10,
+    "maxzoom": 16,
+    "bounds": [
+      [
+        37.94120826590011,
+        -91.79818473360795
+      ],
+      [
+        37.96276773409989,
+        -91.77084326639205
+      ]
+    ],
+    "center": [
+      37.951988,
+      -91.784514
+    ],
+    "cached_at": "2026-12-12 00:05:52"
+  }
+}
